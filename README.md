@@ -1,59 +1,89 @@
-# Mental Health and Well-Being Monitoring for Children
+# Children's Mental Health and Well-Being: ML Experiments
 
-A machine-learning coursework project exploring classification approaches for a child mental-health and well-being monitoring use case. The repository currently contains separate Jupyter notebooks for Logistic Regression, Random Forest, Linear SVM, and a selected/best-model workflow, alongside setup and start scripts.
+An educational machine-learning project comparing classical classification approaches in a child well-being context. The repository currently contains Jupyter notebooks for Logistic Regression, Random Forest, Linear SVM, and a selected-model workflow.
+
+> **Important:** This is an academic experiment, not a clinical screening, diagnostic, or treatment tool. Predictions must never be used to make decisions about an individual child. Use only appropriately consented, de-identified data and follow the dataset's terms and applicable privacy requirements.
 
 ## Repository contents
 
 | File | Purpose |
 |---|---|
-| `BestModel.ipynb` | Notebook labelled as the selected/best model |
+| `BestModel.ipynb` | Selected-model workflow |
 | `Logisticregressionfinal1 (1).ipynb` | Logistic Regression experiment |
 | `RandomForest (1).ipynb` | Random Forest experiment |
-| `svm(Linear_svc) (1).ipynb` | Linear SVM experiment |
-| `setup.sh`, `setup.bat` | Environment setup scripts |
-| `start.sh`, `start.bat` | Project start scripts |
-| `.gitignore` | Local files excluded from version control |
+| `svm(Linear_svc) (1).ipynb` | Linear Support Vector Machine experiment |
+| `requirements.txt` | Python notebook dependencies |
+| `setup.sh`, `setup.bat` | Create a local Python environment |
+| `start.sh`, `start.bat` | Launch JupyterLab |
 
-## Getting started
+This repository is notebook-based. It does not currently contain a Flask backend or a React frontend.
 
-The repository includes platform-specific setup scripts:
+## Requirements
 
-**macOS / Linux**
+- Python 3.10 or newer
+- Git
+- A modern browser
+
+## Setup
+
+### macOS / Linux
+
 ```bash
+git clone https://github.com/DevaDileep/Mental-Health-And-Well-Being-Monitoring-For-Children.git
+cd Mental-Health-And-Well-Being-Monitoring-For-Children
 chmod +x setup.sh start.sh
 ./setup.sh
 ./start.sh
 ```
 
-**Windows**
-Run `setup.bat`, then `start.bat` from Command Prompt.
+### Windows (Command Prompt)
 
-You can also open the notebooks directly in Jupyter Notebook, JupyterLab, or Google Colab. Review the first cells of each notebook for its data and dependency requirements.
+```bat
+git clone https://github.com/DevaDileep/Mental-Health-And-Well-Being-Monitoring-For-Children.git
+cd Mental-Health-And-Well-Being-Monitoring-For-Children
+setup.bat
+start.bat
+```
+
+The launcher opens JupyterLab. Select a notebook from the file browser to run it.
+
+### Manual setup
+
+```bash
+python -m venv .venv
+# macOS / Linux: source .venv/bin/activate
+# Windows: .venv\Scripts\activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python -m jupyterlab
+```
 
 ## Experiments
 
-The notebook filenames indicate four experiment tracks:
+The notebooks explore four model workflows:
 
 - Logistic Regression
 - Random Forest
 - Linear Support Vector Machine
-- A notebook labelled as the best-model workflow
+- A notebook labelled as the selected/best-model workflow
 
-For a reproducible comparison, document the dataset source, target definition, train/test split, preprocessing, cross-validation strategy, and metrics alongside the final results.
+Before interpreting or comparing reported metrics, verify that every model uses the same documented target definition, data split, preprocessing strategy, and evaluation metrics. Fit preprocessing only on training data, use a held-out test set, and report class-wise precision, recall, F1, and a confusion matrix where appropriate.
 
-## Responsible-use note
+## Data and reproducibility
 
-This is an educational machine-learning project, not a clinical screening or diagnostic tool. Model predictions must not be used to diagnose a child or replace assessment by qualified professionals. Protect any sensitive or identifiable data and follow the dataset's terms and applicable privacy requirements.
+The repository does not include a dataset. Review each notebook's data-loading cells and configure the expected local dataset path before execution. Do not commit personal, identifiable, or otherwise sensitive records. Document the dataset's source, version, license, collection context, and target-label definitions before publishing results.
 
-## Recommended improvements
+## Limitations and responsible use
 
-- Add a data dictionary and cite the dataset source.
-- Explain the target labels and intended use clearly.
-- Compare models using the same held-out split and metrics.
-- Check for data leakage and class imbalance.
-- Add dependency/version files and reproducible execution instructions.
-- Include limitations, fairness considerations, and a clear non-clinical disclaimer.
+- The models are educational prototypes and have not been clinically validated.
+- Dataset bias, class imbalance, label quality, and demographic fairness can materially affect results.
+- A model score is not a diagnosis and must not be used to label, rank, or make decisions about children.
+- Any real-world research involving children requires appropriate ethics review, guardian consent, child assent where applicable, and strong privacy safeguards.
+
+## Current project status
+
+This repository is a collection of model experimentation notebooks. A deployable web application, API, automated test suite, and clinical validation are not included.
 
 ## License
 
-No license is currently specified.
+No license is currently specified. All rights to third-party datasets remain with their respective owners.
