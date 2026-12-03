@@ -1,32 +1,17 @@
-#!/bin/bash
-echo "========================================"
-echo "Mental Health Risk Assessment Platform"
-echo "One-Time Setup Script (Mac/Linux)"
-echo "========================================"
-echo ""
+#!/usr/bin/env bash
+set -euo pipefail
 
-# Setup Backend
-echo "[1/2] Setting up Backend..."
-cd backend || exit
-python3 -m venv venv
-source venv/bin/activate
-echo "Installing dependencies..."
-pip install -r requirements.txt
-cd ..
-echo "Backend ready."
-echo ""
+PYTHON="${PYTHON:-python3}"
 
-# Setup Frontend
-echo "[2/2] Setting up Frontend..."
-cd frontend || exit
-echo "Installing Node modules..."
-npm install
-cd ..
-echo "Frontend ready."
-echo ""
+echo "Setting up the notebook environment..."
+command -v "$PYTHON" >/dev/null 2>&1 || {
+  echo "Python 3 was not found. Install Python 3.10 or newer and retry." >&2
+  exit 1
+}
 
-echo "========================================"
-echo "Setup Complete!"
-echo "Run './start.sh' to launch."
-echo "========================================"
-chmod +x start.sh
+"$PYTHON" -m venv .venv
+.venv/bin/python -m pip install --upgrade pip
+.venv/bin/python -m pip install -r requirements.txt
+
+echo
+echo "Setup complete. Run ./start.sh to launch JupyterLab."
