@@ -1,31 +1,22 @@
 @echo off
-echo ========================================
-echo Mental Health Risk Assessment Platform
-echo One-Time Setup Script
-echo ========================================
-echo.
+setlocal
+where py >nul 2>nul
+if %errorlevel%==0 (
+  set "PYTHON=py -3"
+) else (
+  set "PYTHON=python"
+)
 
-echo [1/2] Setting up Backend...
-cd backend
-python -m venv venv
-call venv\Scripts\activate
-echo Installing dependencies...
-pip install -r requirements.txt
-cd ..
-echo Backend ready.
-echo.
+echo Creating the notebook environment...
+%PYTHON% -m venv .venv
+if errorlevel 1 exit /b 1
 
-echo [2/2] Setting up Frontend...
-cd frontend
-echo Installing Node modules...
-call npm install
-cd ..
-echo Frontend ready.
-echo.
+.venv\Scripts\python.exe -m pip install --upgrade pip
+if errorlevel 1 exit /b 1
 
-echo ========================================
-echo Setup Complete!
-echo You can now double-click 'start.bat'
-echo ========================================
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+if errorlevel 1 exit /b 1
+
 echo.
-pause
+echo Setup complete. Run start.bat to launch JupyterLab.
+endlocal
