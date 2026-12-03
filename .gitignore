@@ -41,3 +41,7 @@ Thumbs.db
 *.json
 !package.json
 !backend/data/*.csv
+
+# Jupyter and local virtual environments
+.venv/
+.ipynb_checkpoints/
