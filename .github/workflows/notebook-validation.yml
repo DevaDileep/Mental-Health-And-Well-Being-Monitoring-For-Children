@@ -19,6 +19,8 @@ jobs:
           python-version: "3.11"
       - name: Install notebook validator
         run: python -m pip install nbformat
+      - name: Check shell script syntax
+        run: bash -n setup.sh start.sh
       - name: Validate all notebooks
         run: |
           python - <<'PY'
